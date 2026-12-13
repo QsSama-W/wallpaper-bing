@@ -1,4 +1,4 @@
-/* wallpaper-bing · app.js (v2.0.0)
+/* wallpaper-bing · app.js (v2.1.0)
    数据源：img/wallpaper_urls.json
    {"YYYYMMDD": {"desc": "标题 - 版权", "url": "https://cn.bing.com/..."}}
    兼容历史数据里的纯字符串值。 */
