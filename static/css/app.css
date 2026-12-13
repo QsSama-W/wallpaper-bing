@@ -1,5 +1,5 @@
 /* ============================================================================
-   wallpaper-bing · app.css  (v2.1.0)
+   wallpaper-bing · app.css  (v2.2.0)
    引力表盘设计语言：雾灰底 + 凸面卡 + 内凹暗槽；数字等宽，装饰克制。
    ========================================================================== */
 
@@ -36,6 +36,8 @@
 
     /* 今日视图专用：壁纸滤镜 + 悬浮玻璃 */
     --wp-filter: none;
+    --wp-filter-soft: blur(32px) saturate(1.06);
+    --wp-opacity-soft: 0.62;
     --glass-stage: rgba(249, 250, 252, 0.62);
     --glass-line: rgba(255, 255, 255, 0.6);
 
@@ -47,6 +49,8 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
     --wp-filter: brightness(0.55) saturate(0.9);
+    --wp-filter-soft: blur(32px) saturate(0.9) brightness(0.5);
+    --wp-opacity-soft: 0.55;
     --glass-stage: rgba(20, 22, 26, 0.58);
     --glass-line: rgba(255, 255, 255, 0.12);
     --bg: #0b0c0e;
@@ -77,6 +81,8 @@
     :root:not([data-theme="light"]) {
         color-scheme: dark;
         --wp-filter: brightness(0.55) saturate(0.9);
+        --wp-filter-soft: blur(32px) saturate(0.9) brightness(0.5);
+        --wp-opacity-soft: 0.55;
         --glass-stage: rgba(20, 22, 26, 0.58);
         --glass-line: rgba(255, 255, 255, 0.12);
         --bg: #0b0c0e;
@@ -333,25 +339,31 @@ main.c-container { flex: 1 0 auto; }
     position: fixed;
     inset: 0;
     z-index: 0;
-    display: none;
     background-color: var(--bg);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     filter: var(--wp-filter, none);
+    transition: filter 0.35s ease, opacity 0.35s ease;
 }
 
-body.is-stage .wallpaper-bg { display: block; }
+/* 历史 / 关于：同一张今日壁纸，虚化后当底 */
+body:not(.is-stage) .wallpaper-bg {
+    filter: var(--wp-filter-soft);
+    opacity: var(--wp-opacity-soft);
+    transform: scale(1.1);
+}
 
 body.is-stage {
     height: 100dvh;
     overflow: hidden;
 }
 
-body.is-stage .c-header,
-body.is-stage main,
-body.is-stage .c-footer { position: relative; z-index: 1; }
-body.is-stage .wallpaper-bg { position: fixed; z-index: 0; }
+/* 内容始终压在全屏壁纸层之上；顶栏保持 sticky，不能改成 relative，
+   否则 top:12px 会变成相对偏移，切视图时整条顶栏往下跳 12px。 */
+main.c-container,
+.c-footer { position: relative; z-index: 1; }
+
 body.is-stage main.c-container { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
 body.is-stage #view-today { display: flex; flex: 1 1 auto; min-height: 0; }
 body.is-stage .c-footer { display: none; }
