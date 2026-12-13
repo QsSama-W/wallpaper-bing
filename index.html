@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<!-- wallpaper-bing v2.0.0 -->
+<!-- wallpaper-bing v2.1.0 -->
 <script>
 (function () {
     try {
@@ -21,12 +21,14 @@
 <title>必应壁纸 · Bing 每日一图</title>
 <meta name="description" content="必应每日壁纸收录，附标题与版权说明，提供 1080P / 4K 原图直链，以及今日壁纸、随机壁纸 API。">
 <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/136866021?v=4">
-<link rel="stylesheet" href="static/css/app.css?v=2.0.0">
+<link rel="stylesheet" href="static/css/app.css?v=2.1.0">
 </head>
 <body>
 
+<div class="wallpaper-bg" id="wallpaperBg"></div>
+
 <header class="c-header c-container">
-    <a class="brand" href="./">Bing 壁纸 <small>每日一图 · 含版权说明</small></a>
+    <a class="brand" href="./">Bing 壁纸</a>
     <nav class="c-tabs" id="nav" aria-label="视图切换">
         <button class="c-tab is-active" type="button" data-view="today">今日</button>
         <button class="c-tab" type="button" data-view="history">历史</button>
@@ -37,35 +39,20 @@
 
 <main class="c-container">
 
-    <!-- 今日 -->
+    <!-- 今日：全屏壁纸 + 底部悬浮信息条 -->
     <section id="view-today" class="view">
-        <article class="hero c-card">
-            <div class="hero__shot">
-                <img id="todayImg" alt="今日必应壁纸">
-            </div>
-            <div class="hero__side">
-                <div class="hero__date" id="todayDate">--</div>
-                <p class="hero__desc" id="todayDesc">正在读取壁纸数据…</p>
-                <div class="hero__acts">
-                    <a class="c-btn c-btn--primary" id="today1080" href="#" target="_blank" rel="noreferrer">1080P 原图</a>
-                    <a class="c-btn" id="today4k" href="#" target="_blank" rel="noreferrer">4K 原图</a>
-                </div>
-                <div class="hero__stats">
-                    <div class="c-stat">
-                        <div class="c-stat__label">收录</div>
-                        <div class="c-stat__value" id="heroCount">--</div>
-                    </div>
-                    <div class="c-stat">
-                        <div class="c-stat__label">跨度</div>
-                        <div class="c-stat__value" id="heroRange">--</div>
-                    </div>
-                </div>
-                <div class="hero__foot">
+        <div class="stage">
+            <div class="stage__hud glass">
+                <span class="stage__date" id="todayDate">--</span>
+                <p class="stage__desc" id="todayDesc">正在读取壁纸数据…</p>
+                <div class="stage__acts">
+                    <a class="c-btn c-btn--primary c-btn--sm" id="today1080" href="#" target="_blank" rel="noreferrer">1080P</a>
+                    <a class="c-btn c-btn--sm" id="today4k" href="#" target="_blank" rel="noreferrer">4K</a>
                     <a class="c-btn c-btn--ghost c-btn--sm" href="api/today" target="_blank" rel="noreferrer">今日 API</a>
                     <a class="c-btn c-btn--ghost c-btn--sm" href="api/random" target="_blank" rel="noreferrer">随机 API</a>
                 </div>
             </div>
-        </article>
+        </div>
     </section>
 
     <!-- 历史 -->
@@ -174,6 +161,6 @@
 
 <div class="c-toast-stack" id="toastStack"></div>
 
-<script src="static/js/app.js?v=2.0.0"></script>
+<script src="static/js/app.js?v=2.1.0"></script>
 </body>
 </html>

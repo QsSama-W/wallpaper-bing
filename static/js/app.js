@@ -116,7 +116,7 @@
 
     /* ---------------- 今日 ---------------- */
     function renderToday() {
-        var img = $('#todayImg');
+        var bg = $('#wallpaperBg');
         var dateEl = $('#todayDate');
         var descEl = $('#todayDesc');
         var link1080 = $('#today1080');
@@ -130,8 +130,7 @@
         var todayKey = beijingToday();
         var item = state.byDate.get(todayKey) || state.items[0];
 
-        img.src = item.url;
-        img.alt = item.desc || '今日必应壁纸';
+        bg.style.backgroundImage = 'url("' + item.url + '")';
         dateEl.textContent = dateText(item.date);
         descEl.textContent = item.desc || '必应每日壁纸';
         link1080.href = item.url;
@@ -146,14 +145,10 @@
         var count = state.items.length.toLocaleString('en-US');
         var range = dateText(oldest.date) + ' ~ ' + dateText(newest.date);
 
-        ['#statCount', '#heroCount'].forEach(function (sel) {
-            var el = $(sel);
-            if (el) el.textContent = count;
-        });
-        ['#statRange', '#heroRange'].forEach(function (sel) {
-            var el = $(sel);
-            if (el) el.textContent = range;
-        });
+        var countEl = $('#statCount');
+        var rangeEl = $('#statRange');
+        if (countEl) countEl.textContent = count;
+        if (rangeEl) rangeEl.textContent = range;
     }
 
     function buildCard(item, index) {
@@ -274,7 +269,8 @@
         document.querySelectorAll('.c-tab').forEach(function (tab) {
             tab.classList.toggle('is-active', tab.dataset.view === name);
         });
-        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        document.body.classList.toggle('is-stage', name === 'today');
+        if (name !== 'today') window.scrollTo(0, 0);
     }
 
     /* ---------------- 事件绑定 ---------------- */
@@ -298,6 +294,8 @@
     });
 
     /* ---------------- 启动 ---------------- */
+    showView('today');
+
     loadData()
         .then(function () {
             renderToday();
